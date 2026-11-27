@@ -657,25 +657,32 @@
     display: none !important;
   }
 
-  /* WORKOUT DAYS SELECTOR PILLS */
+  /* ── 4. WORKOUT TOP BAR & COLOR TABS ── */
+  .workout-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
   .workout-days-nav {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     background: rgba(11, 20, 36, 0.7);
-    padding: 4px;
-    border-radius: 12px;
+    padding: 3px 5px;
+    border-radius: 10px;
     border: 1px solid var(--card-border);
     flex-shrink: 0;
     overflow-x: auto;
   }
 
   .day-nav-tab {
-    padding: 0.4rem 0.85rem;
-    border-radius: 8px;
-    border: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 7px;
     background: transparent;
-    color: #94a3b8;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 800;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -685,10 +692,48 @@
     gap: 5px;
   }
 
-  .day-nav-tab.active {
-    background: #2563eb;
+  /* COLOR THEMED TABS (IDENTICAL TO PLAN.HTML) */
+  .day-nav-tab.tab-navy {
+    color: #8cb4f8;
+    border: 1px solid rgba(123, 167, 245, 0.25);
+  }
+  .day-nav-tab.tab-navy.active {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+    border-color: #60a5fa;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+  }
+
+  .day-nav-tab.tab-wine {
+    color: #f2859f;
+    border: 1px solid rgba(240, 112, 144, 0.25);
+  }
+  .day-nav-tab.tab-wine.active {
+    background: linear-gradient(135deg, #be123c, #9f1239);
+    color: #ffffff;
+    border-color: #f43f5e;
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.45);
+  }
+
+  .day-nav-tab.tab-pine {
+    color: #76cf7d;
+    border: 1px solid rgba(109, 204, 113, 0.25);
+  }
+  .day-nav-tab.tab-pine.active {
+    background: linear-gradient(135deg, #047857, #065f46);
+    color: #ffffff;
+    border-color: #34d399;
+    box-shadow: 0 0 10px rgba(5, 150, 105, 0.45);
+  }
+
+  .day-nav-tab.tab-sun {
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .day-nav-tab.tab-sun.active {
+    background: linear-gradient(135deg, #334155, #1e293b);
+    color: #ffffff;
+    border-color: #94a3b8;
   }
 
   .day-nav-tab .today-dot {
@@ -696,6 +741,33 @@
     height: 6px;
     border-radius: 999px;
     background: #34d399;
+    box-shadow: 0 0 6px #34d399;
+  }
+
+  .workout-view-toggle {
+    display: flex;
+    gap: 4px;
+    background: rgba(11, 20, 36, 0.7);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+  }
+
+  .view-toggle-btn {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .view-toggle-btn.active {
+    background: #2563eb;
+    color: #ffffff;
   }
 
   /* WORKOUT GRID: EXERCISES (LEFT) & WORKOUT STATS/STREAK (RIGHT) */
@@ -707,70 +779,222 @@
     min-height: 0;
   }
 
-  .ex-list-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
+  .workout-left-wrap {
+    height: 100%;
+    min-height: 0;
     overflow-y: auto;
     padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
-  .ex-card {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 0.55rem 0.8rem;
+  /* ── PLAN.HTML CARDS GRID & THEMING (BLUE, RED, GREEN, REST) ── */
+  .plan-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .plan-card {
+    border-radius: 14px;
+    overflow: hidden;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .plan-card.is-today {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 10px 25px rgba(0, 0, 0, 0.45);
+  }
+
+  .plan-card-header {
+    padding: 0.75rem 0.95rem 0.55rem;
+    display: flex;
     justify-content: space-between;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    user-select: none;
+    align-items: flex-start;
+    gap: 6px;
   }
 
-  .ex-card:hover {
-    background: rgba(15, 23, 42, 0.95);
-    border-color: rgba(255, 255, 255, 0.25);
-  }
-
-  .ex-card.checked {
-    background: rgba(30, 58, 138, 0.45);
-    border-color: rgba(96, 165, 250, 0.7);
-  }
-
-  .ex-left-group {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .ex-info {
+  .day-badge-wrap {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .ex-name {
-    font-size: 0.86rem;
-    font-weight: 800;
-    color: #ffffff;
+  .day-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  .ex-meta {
+  .day-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .today-badge {
+    background: #ffffff;
+    color: #0d1321;
+    font-size: 0.55rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 5px;
+    border-radius: 4px;
+    line-height: 1.2;
+  }
+
+  .day-focus {
     font-size: 0.72rem;
-    color: #94a3b8;
-    font-weight: 600;
+    font-weight: 700;
+    opacity: 0.95;
+    letter-spacing: 0.02em;
   }
 
-  .ex-target-pill {
-    font-size: 0.66rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: rgba(96, 165, 250, 0.2);
-    color: #93c5fd;
-    border: 1px solid rgba(96, 165, 250, 0.3);
+  .muscle-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: flex-end;
+    max-width: 58%;
   }
+
+  .muscle-pill {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .plan-entry-list {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .plan-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.8rem;
+    gap: 8px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+    user-select: none;
+    min-height: 34px;
+  }
+
+  .plan-entry:hover {
+    filter: brightness(1.1);
+  }
+
+  .plan-entry.checked {
+    opacity: 0.5;
+  }
+
+  .plan-entry.checked .plan-entry-task {
+    text-decoration: line-through;
+    color: #94a3b8 !important;
+  }
+
+  .plan-entry-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .plan-entry-target {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+
+  .plan-entry-task {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-align: right;
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .plan-entry + .plan-entry {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* 1. SLATE NAVY (BLUE - MON & THU) */
+  .card-navy {
+    background: linear-gradient(165deg, #162238 0%, #0f1828 100%);
+    border: 1px solid rgba(123, 167, 245, 0.22);
+  }
+  .card-navy .day-title, .card-navy .day-focus, .card-navy .plan-entry-target { color: #8cb4f8; }
+  .card-navy .muscle-pill { background: rgba(123, 167, 245, 0.18); color: #8cb4f8; border: 1px solid rgba(123, 167, 245, 0.25); }
+  .card-navy .plan-entry-task { color: #f0f4fc; }
+  .card-navy .plan-entry:nth-child(even) { background: rgba(123, 167, 245, 0.06); }
+  .card-navy .plan-entry:nth-child(even) .plan-entry-task { color: #9bc0fa; }
+  .card-navy .custom-checkbox { border-color: rgba(123, 167, 245, 0.5); }
+  .card-navy .plan-entry.checked .custom-checkbox { background: #3b82f6; border-color: #3b82f6; }
+
+  /* 2. BORDEAUX WINE (RED - TUE & FRI) */
+  .card-wine {
+    background: linear-gradient(165deg, #3d1222 0%, #2b0b18 100%);
+    border: 1px solid rgba(240, 112, 144, 0.25);
+  }
+  .card-wine .day-title, .card-wine .day-focus, .card-wine .plan-entry-target { color: #f2859f; }
+  .card-wine .muscle-pill { background: rgba(240, 112, 144, 0.18); color: #f2859f; border: 1px solid rgba(240, 112, 144, 0.25); }
+  .card-wine .plan-entry-task { color: #fff0f3; }
+  .card-wine .plan-entry:nth-child(even) { background: rgba(240, 112, 144, 0.06); }
+  .card-wine .plan-entry:nth-child(even) .plan-entry-task { color: #f59eb2; }
+  .card-wine .custom-checkbox { border-color: rgba(240, 112, 144, 0.5); }
+  .card-wine .plan-entry.checked .custom-checkbox { background: #e11d48; border-color: #e11d48; }
+
+  /* 3. EMERALD PINE (GREEN - WED & SAT) */
+  .card-pine {
+    background: linear-gradient(165deg, #11261a 0%, #0a1b12 100%);
+    border: 1px solid rgba(109, 204, 113, 0.22);
+  }
+  .card-pine .day-title, .card-pine .day-focus, .card-pine .plan-entry-target { color: #76cf7d; }
+  .card-pine .muscle-pill { background: rgba(109, 204, 113, 0.18); color: #76cf7d; border: 1px solid rgba(109, 204, 113, 0.25); }
+  .card-pine .plan-entry-task { color: #f0faf3; }
+  .card-pine .plan-entry:nth-child(even) { background: rgba(109, 204, 113, 0.06); }
+  .card-pine .plan-entry:nth-child(even) .plan-entry-task { color: #8ee095; }
+  .card-pine .custom-checkbox { border-color: rgba(109, 204, 113, 0.5); }
+  .card-pine .plan-entry.checked .custom-checkbox { background: #10b981; border-color: #10b981; }
+
+  /* 4. REST CARD (SUNDAY) */
+  .card-sun {
+    grid-column: span 2;
+    background: linear-gradient(165deg, #162238 0%, #0d1321 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .sun-title-group { display: flex; align-items: center; gap: 10px; }
+  .sun-big-title { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.06em; color: #ffffff; }
+  .sun-pipe { font-size: 1.5rem; font-weight: 300; color: rgba(255, 255, 255, 0.25); }
+  .sun-rest-badge { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.06em; color: #f2859f; }
+  .sun-tagline { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
 
   /* WORKOUT RIGHT COLUMN */
   .workout-right-stack {
@@ -1065,36 +1289,30 @@
     <!-- ── 2. WORKOUT VIEW (SPLIT & WORKOUT STREAK) ── -->
     <div class="workout-view" id="workoutView">
       
-      <!-- DAY SELECTOR TABS -->
-      <div class="workout-days-nav" id="workoutDaysNav">
-        <button class="day-nav-tab" data-day="mon">MON <span class="today-dot" id="dot-mon" style="display:none;"></span></button>
-        <button class="day-nav-tab" data-day="tue">TUE <span class="today-dot" id="dot-tue" style="display:none;"></span></button>
-        <button class="day-nav-tab" data-day="wed">WED <span class="today-dot" id="dot-wed" style="display:none;"></span></button>
-        <button class="day-nav-tab" data-day="thu">THU <span class="today-dot" id="dot-thu" style="display:none;"></span></button>
-        <button class="day-nav-tab active" data-day="fri">FRI <span class="today-dot" id="dot-fri" style="display:none;"></span></button>
-        <button class="day-nav-tab" data-day="sat">SAT <span class="today-dot" id="dot-sat" style="display:none;"></span></button>
-        <button class="day-nav-tab" data-day="sun">SUN <span class="today-dot" id="dot-sun" style="display:none;"></span></button>
+      <!-- TOP BAR: DAY JUMP TABS & VIEW TOGGLE -->
+      <div class="workout-top-bar">
+        <div class="workout-days-nav" id="workoutDaysNav">
+          <button class="day-nav-tab tab-navy" data-day="mon">MON <span class="today-dot" id="dot-mon" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-wine" data-day="tue">TUE <span class="today-dot" id="dot-tue" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-pine" data-day="wed">WED <span class="today-dot" id="dot-wed" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-navy" data-day="thu">THU <span class="today-dot" id="dot-thu" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-wine" data-day="fri">FRI <span class="today-dot" id="dot-fri" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-pine" data-day="sat">SAT <span class="today-dot" id="dot-sat" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-sun" data-day="sun">SUN <span class="today-dot" id="dot-sun" style="display:none;"></span></button>
+        </div>
+
+        <div class="workout-view-toggle">
+          <button class="view-toggle-btn active" id="btnWorkoutGridView">⚡ All Days</button>
+          <button class="view-toggle-btn" id="btnWorkoutFocusView">🎯 Day Focus</button>
+        </div>
       </div>
 
       <div class="workout-grid">
         
-        <!-- LEFT: EXERCISE CHECKLIST -->
-        <section class="dash-card card-middle-clean" style="height: 100%;">
-          <div class="card-header-row">
-            <div>
-              <div class="card-title" id="workoutDayTitle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><path d="M6 4v16M18 4v16M2 8h4M2 16h4M18 8h4M18 16h4M6 12h12"></path></svg>
-                <span id="workoutFocusName">Upper Body Hypertrophy</span>
-              </div>
-              <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 700;" id="workoutMusclesTargeted">Chest &amp; Back (Pump / 12–15 reps)</span>
-            </div>
-            <div style="font-size: 0.82rem; font-weight: 800; color: #60a5fa;" id="exCheckCounter">0 / 6</div>
-          </div>
-
-          <div class="ex-list-wrap" id="exerciseListContainer">
-            <!-- Dynamic exercises injected via JS -->
-          </div>
-        </section>
+        <!-- LEFT: PLAN.HTML GREEN, RED & BLUE CARDS CONTAINER -->
+        <div class="workout-left-wrap" id="workoutLeftWrap">
+          <!-- Dynamic cards injected via JS -->
+        </div>
 
         <!-- RIGHT: GYM STREAK CALENDAR & PR TARGETS (MIKE MENTZER BACKGROUND) -->
         <div class="workout-right-stack right-column-stack">
@@ -1245,87 +1463,106 @@ function saveState(s) {
 
 let state = loadState();
 
-// ── WORKOUT SPLIT DATA ──
+// ── WORKOUT SPLIT DATA (MATCHED 100% WITH PLAN.HTML) ──
 const WORKOUT_SPLIT = {
   mon: {
-    name: "Quads & Abs",
-    muscles: "Quadriceps & Core Hypertrophy",
+    theme: 'card-navy',
+    title: 'MON',
+    focus: 'Quads & Abs',
+    pills: ['Quads', 'Abs'],
     exercises: [
-      { id: "m1", name: "Hack Squats", sets: "3–4 sets × 8–10 reps", target: "Heavy Load" },
-      { id: "m2", name: "Leg Press (Overload)", sets: "3–4 sets × 10–12 reps", target: "130kg PR" },
-      { id: "m3", name: "Leg Extensions", sets: "3 sets × 12–15 reps", target: "Drop Set Finish" },
-      { id: "m4", name: "Hanging Knee/Leg Raises", sets: "3 sets × 12–15 reps", target: "No Momentum" },
-      { id: "m5", name: "Gym Ab Machine / Crunches", sets: "3 sets × 15 reps", target: "Pelvic Squeeze" }
+      { id: 'm1', target: 'QUADS', task: 'Hack Squats (3-4x8-10)' },
+      { id: 'm2', target: 'QUADS', task: 'Leg Press (Heavy Overload) (3-4x10-12)' },
+      { id: 'm3', target: 'QUADS', task: 'Leg Extensions (3x12-15 + Drop Set)' },
+      { id: 'm4', target: 'ABS', task: 'Hanging Knee/Leg Raises (3x12-15)' },
+      { id: 'm5', target: 'ABS', task: 'Gym Ab Machine / Crunches (3x15)' }
     ]
   },
   tue: {
-    name: "Heavy Push (Strength)",
-    muscles: "Chest & Triceps Power",
+    theme: 'card-wine',
+    title: 'TUE',
+    focus: 'Chest & Triceps (Heavy Push)',
+    pills: ['Chest', 'Triceps'],
     exercises: [
-      { id: "t1", name: "Flat Barbell Bench Press", sets: "4 sets × 5–8 reps", target: "70kg PR Working" },
-      { id: "t2", name: "Incline Barbell Bench", sets: "3 sets × 6–8 reps", target: "60kg Working" },
-      { id: "t3", name: "Pec Deck Machine Flyes", sets: "3 sets × 10–12 reps", target: "Deep Stretch" },
-      { id: "t4", name: "High-to-Low Cable Flyes", sets: "3 sets × 12–15 reps", target: "Lower Chest" },
-      { id: "t5", name: "Tricep Cable Pushdown", sets: "3 sets × 10–12 reps", target: "60kg PR" },
-      { id: "t6", name: "Overhead Cable Extension", sets: "3 sets × 12 reps", target: "Long Head" }
+      { id: 't1', target: 'CHEST', task: 'Flat Bench Press (Heavy Strength: 4x5-8)' },
+      { id: 't2', target: 'CHEST', task: 'Incline Bench Press (3x6-8)' },
+      { id: 't3', target: 'CHEST', task: 'Pec Deck Machine Flyes (3x10-12)' },
+      { id: 't4', target: 'CHEST', task: 'High-to-Low Cable Flyes (3x12-15)' },
+      { id: 't5', target: 'TRICEPS', task: 'Tricep Cable Pushdown (3x10-12)' },
+      { id: 't6', target: 'TRICEPS', task: 'Overhead Cable Extension (3x12)' },
+      { id: 't7', target: 'TRICEPS', task: 'Single-Arm Cable Extension (2-3x12-15)' }
     ]
   },
   wed: {
-    name: "Heavy Pull (Back Focus)",
-    muscles: "Lats, Upper Back & Biceps",
+    theme: 'card-pine',
+    title: 'WED',
+    focus: 'Back, Biceps & Forearms (Heavy Pull)',
+    pills: ['Back', 'Biceps', 'Forearms'],
     exercises: [
-      { id: "w1", name: "Barbell Bent-Over Rows", sets: "3 sets × 8–10 reps", target: "Lats to Pelvis" },
-      { id: "w2", name: "Assisted Pull-Ups", sets: "3 sets × 12 reps", target: "Strict Stretch" },
-      { id: "w3", name: "Back Machine (Row)", sets: "3 sets × 8–10 reps", target: "85kg PR" },
-      { id: "w4", name: "Close-Grip Lat Pulldown", sets: "3 sets × 10–12 reps", target: "Lower Lats" },
-      { id: "w5", name: "Seated V-Bar Cable Row", sets: "3 sets × 10–12 reps", target: "Eccentric Stretch" },
-      { id: "w6", name: "Dumbbell Hammer Curls", sets: "3 sets × 10–12 reps", target: "30kg PR" }
+      { id: 'w1', target: 'BACK', task: 'Barbell Bent-Over Rows (3x8-10)' },
+      { id: 'w2', target: 'BACK', task: 'Assisted Pull-Ups (3x12)' },
+      { id: 'w3', target: 'BACK', task: 'Back Machine (3x8-10)' },
+      { id: 'w4', target: 'BACK', task: 'Close-Grip Lat Pulldown (3x10-12)' },
+      { id: 'w5', target: 'BACK', task: 'Seated Cable Row (V-Bar Eccentric) (3x10-12)' },
+      { id: 'w6', target: 'BICEPS', task: 'EZ-Bar Bicep Curls (3x10)' },
+      { id: 'w7', target: 'BICEPS', task: 'Dumbbell Hammer Curls (3x10-12)' },
+      { id: 'w8', target: 'FOREARMS', task: 'Reverse EZ-Bar Curls (3x12-15)' }
     ]
   },
   thu: {
-    name: "Hamstrings, Calves & Shoulders",
-    muscles: "Posterior Chain, Delts & Traps",
+    theme: 'card-navy',
+    title: 'THU',
+    focus: 'Hamstrings, Calves, Shoulders & Traps',
+    pills: ['Hamstrings', 'Calves', 'Shoulders', 'Traps'],
     exercises: [
-      { id: "th1", name: "Barbell Romanian Deadlifts (RDLs)", sets: "4 sets × 8–10 reps", target: "Glute/Ham Stretch" },
-      { id: "th2", name: "Lying Leg Curls (Sleeping Curl)", sets: "3–4 sets × 10–12 reps", target: "Full ROM" },
-      { id: "th3", name: "Standing Barbell Calf Raises", sets: "5 sets × 15 reps", target: "Pause at Top" },
-      { id: "th4", name: "Seated DB Shoulder Press", sets: "3 sets × 8–10 reps", target: "22.5kg PR" },
-      { id: "th5", name: "Cable Lateral Raises", sets: "4 sets × 12–15 reps", target: "Side Delts" },
-      { id: "th6", name: "Reverse Pec Deck (Rear Delts)", sets: "3 sets × 12–15 reps", target: "Rear Delts" }
+      { id: 'th1', target: 'HAMSTRINGS', task: 'Barbell Romanian Deadlifts (RDLs) (4x8-10)' },
+      { id: 'th2', target: 'HAMSTRINGS', task: 'Lying Leg Curls (Sleeping Curl) (3-4x10-12)' },
+      { id: 'th3', target: 'CALVES', task: 'Barbell Standing Calf Raises (5x15)' },
+      { id: 'th4', target: 'SHOULDERS', task: 'Seated Dumbbell Shoulder Press (3x8-10)' },
+      { id: 'th5', target: 'SHOULDERS', task: 'Cable Lateral Raises (4x12-15)' },
+      { id: 'th6', target: 'SHOULDERS', task: 'Reverse Pec Deck Flyes (Rear Delts) (3x12-15)' },
+      { id: 'th7', target: 'TRAPS', task: 'Barbell Shrugs (3x12-15)' }
     ]
   },
   fri: {
-    name: "Upper Body Hypertrophy",
-    muscles: "Chest & Back (Pump / 12–15 reps)",
+    theme: 'card-wine',
+    title: 'FRI',
+    focus: 'Chest & Back (Hypertrophy / Pump)',
+    pills: ['Chest', 'Back'],
     exercises: [
-      { id: "f1", name: "Flat Bench Press (Pump)", sets: "3 sets × 12–15 reps", target: "50–55kg Controlled" },
-      { id: "f2", name: "Incline Bench Press", sets: "3 sets × 12–15 reps", target: "Upper Pec Squeeze" },
-      { id: "f3", name: "Pec Deck Machine Flyes", sets: "3 sets × 12–15 reps", target: "Contraction Hold" },
-      { id: "f4", name: "Lat Pulldown (Neutral/Overhand)", sets: "3 sets × 12–15 reps", target: "Elbow Drive" },
-      { id: "f5", name: "Close-Grip Lat Pulldown", sets: "3 sets × 12–15 reps", target: "Lower Lat Flare" },
-      { id: "f6", name: "Barbell Bent-Over Rows", sets: "3 sets × 12–15 reps", target: "Strict Form" }
+      { id: 'f1', target: 'CHEST', task: 'Flat Bench Press (Pump: 3x12-15)' },
+      { id: 'f2', target: 'CHEST', task: 'Incline Bench Press (3x12-15)' },
+      { id: 'f3', target: 'CHEST', task: 'Pec Deck Machine Flyes (3x12-15)' },
+      { id: 'f4', target: 'BACK', task: 'Lat Pulldown (Neutral/Overhand) (3x12-15)' },
+      { id: 'f5', target: 'BACK', task: 'Close-Grip Lat Pulldown (3x12-15)' },
+      { id: 'f6', target: 'BACK', task: 'Barbell Bent-Over Rows (3x12-15)' }
     ]
   },
   sat: {
-    name: "Arms, Delts & Forearms",
-    muscles: "Triceps, Biceps, Shoulders, Grip",
+    theme: 'card-pine',
+    title: 'SAT',
+    focus: 'Arms, Delts & Forearms Hypertrophy',
+    pills: ['Triceps', 'Biceps', 'Shoulders', 'Forearms'],
     exercises: [
-      { id: "s1", name: "Skull Crushers (EZ-Bar)", sets: "3 sets × 10–12 reps", target: "Tricep Mass" },
-      { id: "s2", name: "Cable Tricep Pushdown", sets: "3 sets × 12 reps", target: "Lateral Head" },
-      { id: "s3", name: "Barbell Bicep Curls", sets: "3 sets × 8–10 reps", target: "Bicep Peak" },
-      { id: "s4", name: "Cable Bayesian Curls", sets: "3 sets × 12–15 reps", target: "Full Extension" },
-      { id: "s5", name: "Barbell Shoulder Press", sets: "3 sets × 8–10 reps", target: "Overhead Power" },
-      { id: "s6", name: "Reverse Forearm & Wrist Curls", sets: "3 sets × 15 reps", target: "Grip & Forearms" }
+      { id: 's1', target: 'TRICEPS', task: 'Skull Crushers (EZ-Bar) (3x10-12)' },
+      { id: 's2', target: 'TRICEPS', task: 'Cable Tricep Pushdown (3x12)' },
+      { id: 's3', target: 'TRICEPS', task: 'Overhead Cable Extension (3x12)' },
+      { id: 's4', target: 'BICEPS', task: 'Barbell Bicep Curls (3x8-10)' },
+      { id: 's5', target: 'BICEPS', task: 'Dumbbell Hammer Curls (3x10-12)' },
+      { id: 's6', target: 'BICEPS', task: 'Cable Bayesian Curls (3x12-15)' },
+      { id: 's7', target: 'SHOULDERS', task: 'Barbell Shoulder Press (3x8-10)' },
+      { id: 's8', target: 'SHOULDERS', task: 'Cable Lateral Raises (4x12-15)' },
+      { id: 's9', target: 'FOREARMS', task: 'Reverse Grip Forearm Curls (3x15)' },
+      { id: 's10', target: 'FOREARMS', task: 'Normal Grip Wrist Curls (3x15)' },
+      { id: 's11', target: 'FOREARMS', task: 'Reverse Grip Wrist Curls (3x15)' }
     ]
   },
   sun: {
-    name: "Full Rest & CNS Recovery",
-    muscles: "Active Recovery & Glycogen Refeed",
-    exercises: [
-      { id: "su1", name: "10,000 – 15,000 Walking Steps", sets: "Daily Goal", target: "Active NEAT" },
-      { id: "su2", name: "Sunday Clean Carb Refeed (400g Cooked Rice)", sets: "1 Meal", target: "Glycogen Reload" },
-      { id: "su3", name: "Hydration & Sleep (8 Hours)", sets: "Recovery", target: "CNS Rebuild" }
-    ]
+    theme: 'card-sun',
+    title: 'SUN',
+    focus: 'Active Recovery & CNS Reset',
+    pills: ['Rest'],
+    exercises: []
   }
 };
 
@@ -1423,65 +1660,190 @@ function toggleMealCheck(mealId) {
   updateStreakBadges();
 }
 
-// ── RENDER WORKOUT SPLIT & EXERCISES ──
+// ── RENDER WORKOUT SPLIT & EXERCISES (PLAN.HTML COLOR CARDS) ──
+let workoutViewMode = 'grid'; // 'grid' | 'focus'
+
 function renderWorkoutView() {
-  const dayData = WORKOUT_SPLIT[activeWorkoutDay];
-  document.getElementById('workoutFocusName').textContent = dayData.name;
-  document.getElementById('workoutMusclesTargeted').textContent = dayData.muscles;
+  const todayDayKey = getDayKey();
 
   // Update tabs active state
   document.querySelectorAll('.day-nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.day === activeWorkoutDay);
   });
 
-  const container = document.getElementById('exerciseListContainer');
+  // Update view mode toggle buttons
+  const btnGrid = document.getElementById('btnWorkoutGridView');
+  const btnFocus = document.getElementById('btnWorkoutFocusView');
+  if (btnGrid) btnGrid.classList.toggle('active', workoutViewMode === 'grid');
+  if (btnFocus) btnFocus.classList.toggle('active', workoutViewMode === 'focus');
+
+  const container = document.getElementById('workoutLeftWrap');
+  if (!container) return;
   container.innerHTML = '';
-  let checkedEx = 0;
 
-  dayData.exercises.forEach(ex => {
-    const isChecked = !!state.todayCheckedGym[ex.id];
-    if (isChecked) checkedEx++;
+  const dayOrder = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
-    const card = document.createElement('div');
-    card.className = `ex-card ${isChecked ? 'checked' : ''}`;
+  if (workoutViewMode === 'grid') {
+    const gridEl = document.createElement('div');
+    gridEl.className = 'plan-cards-grid';
 
-    card.innerHTML = `
-      <div class="ex-left-group">
-        <div class="custom-checkbox">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    dayOrder.forEach(dKey => {
+      const dayData = WORKOUT_SPLIT[dKey];
+      const isToday = (dKey === todayDayKey);
+
+      if (dKey === 'sun') {
+        const sunCard = document.createElement('div');
+        sunCard.className = `card card-sun ${isToday ? 'is-today' : ''}`;
+        sunCard.id = `card-day-sun`;
+        sunCard.innerHTML = `
+          <div class="sun-title-group">
+            <span class="sun-big-title">SUN</span>
+            <span class="sun-pipe">|</span>
+            <span class="sun-rest-badge">REST</span>
+            ${isToday ? '<span class="today-badge">TODAY</span>' : ''}
+          </div>
+          <div class="sun-tagline">RECOVER &nbsp;|&nbsp; REBUILD &nbsp;|&nbsp; 15K STEPS</div>
+        `;
+        gridEl.appendChild(sunCard);
+        return;
+      }
+
+      const card = document.createElement('div');
+      card.className = `card plan-card ${dayData.theme} ${isToday ? 'is-today' : ''}`;
+      card.id = `card-day-${dKey}`;
+
+      const pillsHtml = dayData.pills.map(p => `<span class="muscle-pill">${p}</span>`).join('');
+
+      let entriesHtml = '';
+      dayData.exercises.forEach(ex => {
+        const isChecked = !!state.todayCheckedGym[ex.id];
+        entriesHtml += `
+          <div class="plan-entry ${isChecked ? 'checked' : ''}" data-exid="${ex.id}" data-day="${dKey}">
+            <div class="plan-entry-left">
+              <div class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span class="plan-entry-target">${ex.target}</span>
+            </div>
+            <span class="plan-entry-task">${ex.task}</span>
+          </div>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="plan-card-header">
+          <div class="day-badge-wrap">
+            <div class="day-title-row">
+              <span class="day-title">${dayData.title}</span>
+              ${isToday ? '<span class="today-badge">TODAY</span>' : ''}
+            </div>
+            <span class="day-focus">${dayData.focus}</span>
+          </div>
+          <div class="muscle-pills">${pillsHtml}</div>
         </div>
-        <div class="ex-info">
-          <div class="ex-name">${ex.name}</div>
-          <div class="ex-meta">${ex.sets}</div>
+        <div class="plan-entry-list">
+          ${entriesHtml}
         </div>
-      </div>
-      <div class="ex-target-pill">${ex.target}</div>
-    `;
+      `;
 
-    card.addEventListener('click', () => toggleExerciseCheck(ex.id));
-    container.appendChild(card);
-  });
+      card.querySelectorAll('.plan-entry').forEach(entryEl => {
+        entryEl.addEventListener('click', () => {
+          toggleExerciseCheck(entryEl.dataset.exid, entryEl.dataset.day);
+        });
+      });
 
-  document.getElementById('exCheckCounter').textContent = `${checkedEx} / ${dayData.exercises.length}`;
+      gridEl.appendChild(card);
+    });
+
+    container.appendChild(gridEl);
+  } else {
+    // Focus View: Single active day card
+    const dKey = activeWorkoutDay;
+    const dayData = WORKOUT_SPLIT[dKey];
+    const isToday = (dKey === todayDayKey);
+
+    if (dKey === 'sun') {
+      const sunCard = document.createElement('div');
+      sunCard.className = `card card-sun ${isToday ? 'is-today' : ''}`;
+      sunCard.style.height = '100%';
+      sunCard.innerHTML = `
+        <div class="sun-title-group">
+          <span class="sun-big-title">SUN</span>
+          <span class="sun-pipe">|</span>
+          <span class="sun-rest-badge">REST</span>
+          ${isToday ? '<span class="today-badge">TODAY</span>' : ''}
+        </div>
+        <div class="sun-tagline">RECOVER &nbsp;|&nbsp; REBUILD &nbsp;|&nbsp; 15K STEPS</div>
+      `;
+      container.appendChild(sunCard);
+    } else {
+      const card = document.createElement('div');
+      card.className = `card plan-card ${dayData.theme} ${isToday ? 'is-today' : ''}`;
+      card.style.height = '100%';
+
+      const pillsHtml = dayData.pills.map(p => `<span class="muscle-pill">${p}</span>`).join('');
+      let entriesHtml = '';
+      dayData.exercises.forEach(ex => {
+        const isChecked = !!state.todayCheckedGym[ex.id];
+        entriesHtml += `
+          <div class="plan-entry ${isChecked ? 'checked' : ''}" data-exid="${ex.id}" data-day="${dKey}">
+            <div class="plan-entry-left">
+              <div class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span class="plan-entry-target">${ex.target}</span>
+            </div>
+            <span class="plan-entry-task">${ex.task}</span>
+          </div>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="plan-card-header">
+          <div class="day-badge-wrap">
+            <div class="day-title-row">
+              <span class="day-title">${dayData.title}</span>
+              ${isToday ? '<span class="today-badge">TODAY</span>' : ''}
+            </div>
+            <span class="day-focus">${dayData.focus}</span>
+          </div>
+          <div class="muscle-pills">${pillsHtml}</div>
+        </div>
+        <div class="plan-entry-list" style="overflow-y: auto;">
+          ${entriesHtml}
+        </div>
+      `;
+
+      card.querySelectorAll('.plan-entry').forEach(entryEl => {
+        entryEl.addEventListener('click', () => {
+          toggleExerciseCheck(entryEl.dataset.exid, entryEl.dataset.day);
+        });
+      });
+
+      container.appendChild(card);
+    }
+  }
 }
 
-function toggleExerciseCheck(exId) {
+function toggleExerciseCheck(exId, dayKey) {
   if (state.todayCheckedGym[exId]) delete state.todayCheckedGym[exId];
   else state.todayCheckedGym[exId] = true;
 
-  const dayData = WORKOUT_SPLIT[activeWorkoutDay];
-  const allComplete = dayData.exercises.every(e => state.todayCheckedGym[e.id]);
-  const today = getTodayStr();
+  const dayData = WORKOUT_SPLIT[dayKey];
+  if (dayData && dayData.exercises.length > 0) {
+    const allComplete = dayData.exercises.every(e => state.todayCheckedGym[e.id]);
+    const today = getTodayStr();
 
-  if (allComplete) {
-    if (!state.completedGymDates[today]) {
-      state.completedGymDates[today] = true;
-      state.gymStreak = (state.gymStreak || 0) + 1;
-    }
-  } else {
-    if (state.completedGymDates[today]) {
-      delete state.completedGymDates[today];
-      state.gymStreak = Math.max(0, (state.gymStreak || 1) - 1);
+    if (allComplete) {
+      if (!state.completedGymDates[today]) {
+        state.completedGymDates[today] = true;
+        state.gymStreak = (state.gymStreak || 0) + 1;
+      }
+    } else {
+      if (state.completedGymDates[today]) {
+        delete state.completedGymDates[today];
+        state.gymStreak = Math.max(0, (state.gymStreak || 1) - 1);
+      }
     }
   }
 
@@ -1652,8 +2014,30 @@ navAnalyticsBtn.addEventListener('click', () => switchTab(navAnalyticsBtn, analy
 document.querySelectorAll('.day-nav-tab').forEach(btn => {
   btn.addEventListener('click', () => {
     activeWorkoutDay = btn.dataset.day;
-    renderWorkoutView();
+    if (workoutViewMode === 'grid') {
+      const targetCard = document.getElementById(`card-day-${activeWorkoutDay}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        targetCard.style.outline = '2px solid rgba(255, 255, 255, 0.9)';
+        setTimeout(() => { targetCard.style.outline = 'none'; }, 1200);
+      }
+    } else {
+      renderWorkoutView();
+    }
+    document.querySelectorAll('.day-nav-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.day === activeWorkoutDay);
+    });
   });
+});
+
+// ── WORKOUT VIEW MODE TOGGLES (ALL DAYS GRID VS FOCUS) ──
+document.getElementById('btnWorkoutGridView')?.addEventListener('click', () => {
+  workoutViewMode = 'grid';
+  renderWorkoutView();
+});
+document.getElementById('btnWorkoutFocusView')?.addEventListener('click', () => {
+  workoutViewMode = 'focus';
+  renderWorkoutView();
 });
 
 // ── MODE TOGGLES ──

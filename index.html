@@ -243,12 +243,16 @@
   }
 
   /* ── 2-COLUMN DASHBOARD GRID ── */
-  .dashboard-grid {
+  .dashboard-grid,
+  .workout-grid {
     display: grid;
     grid-template-columns: 1.35fr 330px;
     gap: 0.85rem;
     flex-grow: 1;
+    height: 100%;
     min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
   }
 
   /* CARD BASE (DARK GLASS) */
@@ -299,6 +303,13 @@
     background: rgba(11, 20, 36, 0.75);
     border: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(12px);
+    height: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .meal-checklist-wrap {
@@ -431,13 +442,27 @@
     flex-direction: column;
     gap: 0.75rem;
     height: 100%;
-    min-height: 0;
+    min-height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
     background: linear-gradient(180deg, rgba(8, 13, 26, 0.25) 0%, rgba(8, 13, 26, 0.12) 45%, rgba(8, 13, 26, 0.50) 100%), url('mentzer_pop.jpg') center top / cover no-repeat;
     border-radius: 16px;
     border: 1.5px solid rgba(255, 255, 255, 0.20);
     padding: 0.75rem;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     position: relative;
+    overflow: hidden;
+  }
+
+  .workout-right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 
   /* STREAK CALENDAR */
@@ -632,24 +657,22 @@
   .bar-fill.fat { background: var(--accent-cyan); }
 
   /* ── 4. VIEW CONTAINERS & TAB SWITCHING ── */
-  .dashboard-view {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .workout-view {
-    display: none;
-    flex-direction: column;
-    gap: 0.65rem;
+  .dashboard-view,
+  .workout-view,
+  .analytics-view {
+    display: none !important;
     height: 100%;
     min-height: 0;
+    max-height: 100%;
+    flex-direction: column;
+    overflow: hidden;
   }
 
-  .workout-view.active { display: flex !important; }
-  .dashboard-view.active { display: flex !important; }
-  .analytics-view.active { display: flex !important; }
+  .dashboard-view.active,
+  .workout-view.active,
+  .analytics-view.active {
+    display: flex !important;
+  }
 
   .dashboard-view.hidden,
   .workout-view.hidden,
@@ -658,14 +681,6 @@
   }
 
   /* ── 4. WORKOUT TOP BAR & COLOR TABS ── */
-  .workout-top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-    flex-wrap: wrap;
-  }
 
   .workout-days-nav {
     display: flex;
@@ -745,24 +760,22 @@
   }
 
   /* WORKOUT GRID: EXERCISES (LEFT) & WORKOUT STATS/STREAK (RIGHT) */
-  .workout-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 330px;
-    gap: 0.85rem;
-    flex-grow: 1;
-    min-height: 0;
-  }
 
   .workout-left-wrap {
     height: 100%;
-    min-height: 0;
+    min-height: 100%;
+    max-height: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
   }
 
   /* ── PLAN.HTML COLOR THEMED CARD (ACTIVE DAY ONLY) ── */
   .plan-card {
     height: 100%;
+    min-height: 100%;
+    max-height: 100%;
     border-radius: 16px;
     overflow: hidden;
     display: flex;
@@ -770,6 +783,7 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     position: relative;
     border: 1px solid var(--card-border);
+    box-sizing: border-box;
   }
 
   .plan-card.is-today {
@@ -960,15 +974,19 @@
 
   /* 4. REST CARD (SUNDAY) */
   .card-sun {
-    grid-column: span 2;
+    height: 100%;
+    min-height: 100%;
+    max-height: 100%;
     background: linear-gradient(165deg, #162238 0%, #0d1321 100%);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 1.1rem 1.4rem;
+    padding: 1.5rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.8rem;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
   }
   .sun-title-group { display: flex; align-items: center; gap: 10px; }
   .sun-big-title { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.06em; color: #ffffff; }
@@ -1143,7 +1161,7 @@
           </div>
         </div>
 
-        <!-- BIRYANI / NO-BIRYANI TOGGLE -->
+        <!-- BIRYANI / NO-BIRYANI TOGGLE (SHOWN ON DIET TAB) -->
         <div class="day-type-toggle" id="headerDietToggle">
           <button class="toggle-btn active" id="btnBiryaniMode">
             <span>🍛</span> Biryani
@@ -1152,11 +1170,22 @@
             <span>🥗</span> Clean
           </button>
         </div>
+
+        <!-- WORKOUT DAY SELECTOR TABS (SHOWN ON WORKOUT TAB) -->
+        <div class="workout-days-nav" id="headerWorkoutToggle" style="display: none;">
+          <button class="day-nav-tab tab-navy" data-day="mon">MON <span class="today-dot" id="dot-mon" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-wine" data-day="tue">TUE <span class="today-dot" id="dot-tue" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-pine" data-day="wed">WED <span class="today-dot" id="dot-wed" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-navy" data-day="thu">THU <span class="today-dot" id="dot-thu" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-wine" data-day="fri">FRI <span class="today-dot" id="dot-fri" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-pine" data-day="sat">SAT <span class="today-dot" id="dot-sat" style="display:none;"></span></button>
+          <button class="day-nav-tab tab-sun" data-day="sun">SUN <span class="today-dot" id="dot-sun" style="display:none;"></span></button>
+        </div>
       </div>
     </header>
 
     <!-- ── 1. DIET DASHBOARD VIEW ── -->
-    <div class="dashboard-view" id="dashboardView">
+    <div class="dashboard-view active" id="dashboardView">
       <div class="dashboard-grid">
 
         <!-- CENTER: MEAL CHECKLIST -->
@@ -1268,20 +1297,6 @@
 
     <!-- ── 2. WORKOUT VIEW (SPLIT & WORKOUT STREAK) ── -->
     <div class="workout-view" id="workoutView">
-      
-      <!-- TOP BAR: DAY SELECTOR TABS -->
-      <div class="workout-top-bar">
-        <div class="workout-days-nav" id="workoutDaysNav">
-          <button class="day-nav-tab tab-navy" data-day="mon">MON <span class="today-dot" id="dot-mon" style="display:none;"></span></button>
-          <button class="day-nav-tab tab-wine" data-day="tue">TUE <span class="today-dot" id="dot-tue" style="display:none;"></span></button>
-          <button class="day-nav-tab tab-pine" data-day="wed">WED <span class="today-dot" id="dot-wed" style="display:none;"></span></button>
-          <button class="day-nav-tab tab-navy" data-day="thu">THU <span class="today-dot" id="dot-thu" style="display:none;"></span></button>
-          <button class="day-nav-tab tab-wine" data-day="fri">FRI <span class="today-dot" id="dot-fri" style="display:none;"></span></button>
-          <button class="day-nav-tab tab-pine" data-day="sat">SAT <span class="today-dot" id="dot-sat" style="display:none;"></span></button>
-          <button class="day-nav-tab tab-sun" data-day="sun">SUN <span class="today-dot" id="dot-sun" style="display:none;"></span></button>
-        </div>
-      </div>
-
       <div class="workout-grid">
         
         <!-- LEFT: ACTIVE DAY WORKOUT CARD (PLAN.HTML COLOR THEMED) -->
@@ -1891,19 +1906,35 @@ const dashboardView = document.getElementById('dashboardView');
 const workoutView = document.getElementById('workoutView');
 const analyticsView = document.getElementById('analyticsView');
 const headerDietToggle = document.getElementById('headerDietToggle');
+const headerWorkoutToggle = document.getElementById('headerWorkoutToggle');
 
 function switchTab(activeBtn, activeView) {
-  [navDashboardBtn, navWorkoutBtn, navAnalyticsBtn].forEach(b => b.classList.remove('active'));
+  [navDashboardBtn, navWorkoutBtn, navAnalyticsBtn].forEach(b => {
+    if (b) b.classList.remove('active');
+  });
   [dashboardView, workoutView, analyticsView].forEach(v => {
-    v.classList.remove('active');
-    v.classList.add('hidden');
+    if (v) {
+      v.classList.remove('active');
+      v.classList.add('hidden');
+    }
   });
 
-  activeBtn.classList.add('active');
-  activeView.classList.remove('hidden');
-  activeView.classList.add('active');
+  if (activeBtn) activeBtn.classList.add('active');
+  if (activeView) {
+    activeView.classList.remove('hidden');
+    activeView.classList.add('active');
+  }
 
-  headerDietToggle.style.display = (activeView === dashboardView) ? 'flex' : 'none';
+  if (activeView === dashboardView) {
+    if (headerDietToggle) headerDietToggle.style.display = 'flex';
+    if (headerWorkoutToggle) headerWorkoutToggle.style.display = 'none';
+  } else if (activeView === workoutView) {
+    if (headerDietToggle) headerDietToggle.style.display = 'none';
+    if (headerWorkoutToggle) headerWorkoutToggle.style.display = 'flex';
+  } else {
+    if (headerDietToggle) headerDietToggle.style.display = 'none';
+    if (headerWorkoutToggle) headerWorkoutToggle.style.display = 'none';
+  }
 }
 
 navDashboardBtn.addEventListener('click', () => switchTab(navDashboardBtn, dashboardView));

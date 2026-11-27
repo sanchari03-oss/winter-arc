@@ -1242,7 +1242,7 @@
                   <span class="ring-center-icon">🔥</span>
                 </div>
                 <div class="macro-circle-val" id="valCal">0</div>
-                <div class="macro-circle-sub" id="maxCal">/ 1,655</div>
+                <div class="macro-circle-sub" id="maxCal">/ 1,614</div>
                 <div class="macro-circle-label">Calories</div>
               </div>
               <div class="macro-circle-box">
@@ -1251,7 +1251,7 @@
                   <span class="ring-center-icon">💪</span>
                 </div>
                 <div class="macro-circle-val" id="valPro">0g</div>
-                <div class="macro-circle-sub" id="maxPro">/ 133g</div>
+                <div class="macro-circle-sub" id="maxPro">/ 130g</div>
                 <div class="macro-circle-label">Protein</div>
               </div>
               <div class="macro-circle-box">
@@ -1260,7 +1260,7 @@
                   <span class="ring-center-icon">🌾</span>
                 </div>
                 <div class="macro-circle-val" id="valCarb">0g</div>
-                <div class="macro-circle-sub" id="maxCarb">/ 155g</div>
+                <div class="macro-circle-sub" id="maxCarb">/ 168g</div>
                 <div class="macro-circle-label">Carbs</div>
               </div>
               <div class="macro-circle-box">
@@ -1269,22 +1269,22 @@
                   <span class="ring-center-icon">💧</span>
                 </div>
                 <div class="macro-circle-val" id="valFat">0g</div>
-                <div class="macro-circle-sub" id="maxFat">/ 55g</div>
+                <div class="macro-circle-sub" id="maxFat">/ 47g</div>
                 <div class="macro-circle-label">Fats</div>
               </div>
             </div>
 
             <div class="macro-bars-list">
               <div class="bar-item">
-                <div class="bar-top-row"><span>💪 Protein</span><span id="barLabelPro">0g / 133g</span></div>
+                <div class="bar-top-row"><span>💪 Protein</span><span id="barLabelPro">0g / 130g</span></div>
                 <div class="bar-track"><div class="bar-fill pro" id="barFillPro" style="width: 0%;"></div></div>
               </div>
               <div class="bar-item">
-                <div class="bar-top-row"><span>🌾 Carbs</span><span id="barLabelCarb">0g / 155g</span></div>
+                <div class="bar-top-row"><span>🌾 Carbs</span><span id="barLabelCarb">0g / 168g</span></div>
                 <div class="bar-track"><div class="bar-fill carb" id="barFillCarb" style="width: 0%;"></div></div>
               </div>
               <div class="bar-item">
-                <div class="bar-top-row"><span>💧 Fats</span><span id="barLabelFat">0g / 55g</span></div>
+                <div class="bar-top-row"><span>💧 Fats</span><span id="barLabelFat">0g / 47g</span></div>
                 <div class="bar-track"><div class="bar-fill fat" id="barFillFat" style="width: 0%;"></div></div>
               </div>
             </div>
@@ -1559,19 +1559,19 @@ const WORKOUT_SPLIT = {
 // ── MEAL DEFINITIONS ──
 const MEAL_PLANS = {
   biryani: {
-    target: { cal: 1655, pro: 133, carb: 155, fat: 55 },
+    target: { cal: 1614, pro: 130, carb: 168, fat: 47 },
     meals: [
-      { id: 'b1', time: '5:15 AM', title: 'Breakfast Shake & Pre-Gym', desc: '150g Banana, 150g Guava, ½ Scoop Whey, 150ml Milk, Black Coffee', cal: 390, pro: 22.3, carb: 65.0, fat: 7.2, thumb: '🥤' },
-      { id: 'b2', time: '1:30 PM', title: 'One-Pot Biryani (Cooker)', desc: '200g Chicken, 200g Rice, 35g Soya, 15g Kajus, 30g Sweet Corn, 30g Peas, 150g Curd, 1 tsp Ghee', cal: 874, pro: 85.8, carb: 88.7, fat: 17.3, thumb: '🍛' },
+      { id: 'b1', time: '5:15 AM', title: 'Breakfast Shake & Pre-Gym', desc: '50g Yogabar Dark Choc Oats, 150g Banana, 150g Guava, ½ Scoop Whey, 150ml Milk, Coffee', cal: 571, pro: 35.2, carb: 88.5, fat: 10.4, thumb: '🥤' },
+      { id: 'b2', time: '1:30 PM', title: 'One-Pot Biryani (Cooker)', desc: '200g Chicken, 200g Rice, 20g Soya, 8g Kajus, 20g Sweet Corn, 20g Peas, 150g Curd, 1 tsp Ghee', cal: 753, pro: 69.5, carb: 77.6, fat: 16.6, thumb: '🍛' },
       { id: 'b3', time: '8:30 PM', title: 'Dinner (4 Whole Eggs)', desc: '4 Whole Eggs (boiled or dry non-stick) + Spices', cal: 290, pro: 25.0, carb: 1.5, fat: 20.0, thumb: '🍳' }
     ]
   },
   'no-biryani': {
-    target: { cal: 1679, pro: 128, carb: 181, fat: 48 },
+    target: { cal: 1614, pro: 126, carb: 175, fat: 45 },
     meals: [
-      { id: 'nb1', time: '5:15 AM', title: 'Breakfast Shake & Pre-Gym', desc: '150g Banana, 150g Guava, ½ Scoop Whey, 150ml Milk, Black Coffee', cal: 390, pro: 22.3, carb: 65.0, fat: 7.2, thumb: '🥤' },
-      { id: 'nb2', time: '1:30 PM', title: 'Air-Fried Chicken & Rice Lunch', desc: '200g Air-Fried Chicken Breast (0 oil), 250g Cooked Rice, 150g Curd', cal: 680, pro: 63.2, carb: 77.0, fat: 9.1, thumb: '🍗' },
-      { id: 'nb3', time: '5:30 PM', title: 'Evening 4-Way Chaat Bowl', desc: '60g Boiled Chana, 50g Rajma, 50g Peas, 20g Roasted Peanuts, Lemon & Onion', cal: 319, pro: 17.6, carb: 37.9, fat: 11.9, thumb: '🥗' },
+      { id: 'nb1', time: '5:15 AM', title: 'Breakfast Shake & Pre-Gym', desc: '50g Yogabar Dark Choc Oats, 150g Banana, 150g Guava, ½ Scoop Whey, 150ml Milk, Coffee', cal: 571, pro: 35.2, carb: 88.5, fat: 10.4, thumb: '🥤' },
+      { id: 'nb2', time: '1:30 PM', title: 'Air-Fried Chicken & Rice Lunch', desc: '200g Air-Fried Chicken Breast (0 oil), 200g Cooked Rice, 150g Curd', cal: 570, pro: 56.0, carb: 62.0, fat: 8.6, thumb: '🍗' },
+      { id: 'nb3', time: '5:30 PM', title: 'Evening Light Chaat Bowl', desc: '40g Boiled Chana, 35g Rajma, 10g Roasted Peanuts, Lemon & Onion', cal: 183, pro: 9.8, carb: 23.1, fat: 6.3, thumb: '🥗' },
       { id: 'nb4', time: '8:30 PM', title: 'Dinner (4 Whole Eggs)', desc: '4 Whole Eggs (boiled or dry non-stick) + Spices', cal: 290, pro: 25.0, carb: 1.5, fat: 20.0, thumb: '🍳' }
     ]
   }

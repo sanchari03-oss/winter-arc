@@ -3039,8 +3039,8 @@ const WORKOUT_SPLIT = {
     focus: 'Quads & Abs',
     pills: ['Quads', 'Abs'],
     exercises: [
-      { id: 'm1', target: 'QUADS', task: 'Hack Squats (3-4x8-10)' },
-      { id: 'm2', target: 'QUADS', task: 'Leg Press (Heavy Overload) (3-4x10-12)' },
+      { id: 'm1', target: 'QUADS', task: 'Hack Squats (Wk A: 3x3-6+3x8-12 | Wk B: 3x8-12)' },
+      { id: 'm2', target: 'QUADS', task: 'Leg Press (Wk B: 3x3-6+3x8-12 | Wk A: 3x8-12)' },
       { id: 'm3', target: 'QUADS', task: 'Leg Extensions (3x12-15 + Drop Set)' },
       { id: 'm4', target: 'ABS', task: 'Hanging Knee/Leg Raises (3x12-15)' },
       { id: 'm5', target: 'ABS', task: 'Gym Ab Machine / Crunches (3x15)' }
@@ -3464,9 +3464,9 @@ function renderWorkoutView() {
 // ── DYNAMIC TODAY'S PR TARGETS IN WORKOUT SIDEBAR ──
 const DAY_PR_TARGETS = {
   mon: [
-    { lift: 'Barbell Back Squats', target: '80kg × 6 reps' },
-    { lift: 'Leg Press (Heavy)', target: '130kg × 6 reps' },
-    { lift: 'Leg Extensions', target: 'Drop Set to Failure' },
+    { lift: 'Hack Squats (Wk A Heavy)', target: '50kg+ × 3–6 + 3×8–12' },
+    { lift: 'Leg Press (Wk B Heavy)', target: '130kg+ × 3–6 + 3×8–12' },
+    { lift: 'Leg Extensions', target: '50kg × 6 / Drop Set' },
     { lift: 'Hanging Leg Raises', target: '3 × 15 reps' }
   ],
   tue: [

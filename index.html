@@ -332,10 +332,18 @@
     border-radius: 14px;
     padding: 10px 12px;
     font-family: var(--font);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
+    min-width: 0;
+    max-width: 100%;
     outline: none;
     color-scheme: dark;
+  }
+
+  input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+    padding: 0;
   }
 
   input:focus, select:focus { border-color: var(--volt); }
@@ -355,6 +363,64 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-bottom: 10px;
+  }
+  .grid-form > * { min-width: 0; }
+
+  .habit-toggles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .habit-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .habit-pill .hp-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--text-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .habit-pill.active-mint {
+    background: var(--mint-dim);
+    border-color: rgba(28, 229, 140, 0.45);
+    color: var(--mint);
+  }
+  .habit-pill.active-mint .hp-dot {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #0E0F12;
+  }
+  .habit-pill.active-cyan {
+    background: var(--cyan-dim);
+    border-color: rgba(0, 224, 255, 0.45);
+    color: var(--cyan);
+  }
+  .habit-pill.active-cyan .hp-dot {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #0E0F12;
   }
 
   /* Calendar */
@@ -512,6 +578,8 @@
   .sheet {
     width: 100%;
     max-width: 480px;
+    max-height: 88dvh;
+    overflow-y: auto;
     background: var(--surface);
     border-top-left-radius: 26px;
     border-top-right-radius: 26px;
@@ -852,8 +920,8 @@
       <div id="dsub-meals" class="dsub-panel">
         <div class="bento-hero">
           <div class="segmented" style="margin-bottom:12px;">
-            <button id="modeBiryani" onclick="setDietMode('biryani')">Biryani (1,607)</button>
             <button id="modeClean" onclick="setDietMode('clean')">Clean (1,635)</button>
+            <button id="modeBiryani" onclick="setDietMode('biryani')">Biryani (1,607)</button>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
             <button class="btn btn-dark btn-sm" id="btnHeavyPR">+ Pea Protein</button>
@@ -877,13 +945,13 @@
               </div>
             </div>
           </div>
-          <div style="display:flex; gap:16px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:13px; font-weight:700;">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-              <input type="checkbox" id="chkCreatine" style="width:18px; min-height:18px;"> Creatine 5g
-            </label>
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-              <input type="checkbox" id="chkWater" style="width:18px; min-height:18px;"> Water 3.5L+
-            </label>
+          <div class="habit-toggles">
+            <button type="button" class="habit-pill" id="btnCreatine">
+              <span class="hp-dot">✓</span><span>Creatine 5g</span>
+            </button>
+            <button type="button" class="habit-pill" id="btnWater">
+              <span class="hp-dot">✓</span><span>Water 3.5L+</span>
+            </button>
           </div>
         </div>
 
@@ -1097,7 +1165,7 @@
       <div style="font-size:18px; font-weight:800; margin-bottom:12px;">Morning Weigh-In</div>
       <div class="grid-form">
         <div><label class="field-lbl">Date</label><input type="date" id="swDate"></div>
-        <div><label class="field-lbl">Weight (kg)</label><input type="number" step="0.05" id="swVal" placeholder="76.0"></div>
+        <div><label class="field-lbl">Weight (kg)</label><input type="number" step="0.05" inputmode="decimal" id="swVal" placeholder="76.0"></div>
       </div>
       <div style="margin-bottom:12px;"><label class="field-lbl">Note</label><input type="text" id="swNote" placeholder="Fasted, post-refeed..."></div>
       <button class="btn btn-volt" style="width:100%;" id="btnSaveSheetWeight">Save Weight</button>
@@ -1330,7 +1398,7 @@ function monthCount(dateSet, ym) {
   return { count: c, days: new Date(y, m, 0).getDate() };
 }
 function getDietRec(d) {
-  if (!state.dietDays[d]) state.dietDays[d] = { status: null, mode: 'biryani', heavyPR: false, satBank: false, sunRefeed: false, checkedMeals: [], creatine: false, water: false };
+  if (!state.dietDays[d]) state.dietDays[d] = { status: null, mode: 'clean', heavyPR: false, satBank: false, sunRefeed: false, checkedMeals: [], creatine: false, water: false };
   return state.dietDays[d];
 }
 function computeMacros(rec) {
@@ -1659,8 +1727,8 @@ function renderDiet() {
   document.getElementById('dbCarbBar').style.width = `${Math.min(100, (eaten.c / Math.max(1, target.c)) * 100)}%`;
   document.getElementById('dbFatBar').style.width = `${Math.min(100, (eaten.f / Math.max(1, target.f)) * 100)}%`;
 
-  document.getElementById('chkCreatine').checked = !!rec.creatine;
-  document.getElementById('chkWater').checked = !!rec.water;
+  document.getElementById('btnCreatine').classList.toggle('active-mint', !!rec.creatine);
+  document.getElementById('btnWater').classList.toggle('active-cyan', !!rec.water);
 
   const ml = document.getElementById('mealList');
   ml.innerHTML = '';
@@ -1710,8 +1778,8 @@ function setDietStatus(s) { const r = getDietRec(ui.dietDate); r.status = r.stat
   if (id === 'btnSunRefeed') r.sunRefeed = !r.sunRefeed;
   saveState(); renderDiet();
 }));
-document.getElementById('chkCreatine').addEventListener('change', e => { getDietRec(ui.dietDate).creatine = e.target.checked; saveState(); });
-document.getElementById('chkWater').addEventListener('change', e => { getDietRec(ui.dietDate).water = e.target.checked; saveState(); });
+document.getElementById('btnCreatine').addEventListener('click', () => { const r = getDietRec(ui.dietDate); r.creatine = !r.creatine; saveState(); renderDiet(); });
+document.getElementById('btnWater').addEventListener('click', () => { const r = getDietRec(ui.dietDate); r.water = !r.water; saveState(); renderDiet(); });
 document.getElementById('dietCalPrev').addEventListener('click', () => { ui.dietMonth = shiftM(ui.dietMonth, -1); renderDiet(); });
 document.getElementById('dietCalNext').addEventListener('click', () => { ui.dietMonth = shiftM(ui.dietMonth, 1); renderDiet(); });
 

@@ -325,7 +325,9 @@
 
   input, select {
     width: 100%;
-    min-height: 44px;
+    height: 46px;
+    min-height: 46px;
+    box-sizing: border-box;
     background: var(--bg);
     color: var(--text);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -338,12 +340,23 @@
     max-width: 100%;
     outline: none;
     color-scheme: dark;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="date"] {
+    display: flex;
+    align-items: center;
+    line-height: normal;
   }
 
   input[type="checkbox"] {
     width: auto;
+    height: auto;
     min-height: auto;
     padding: 0;
+    -webkit-appearance: checkbox;
+    appearance: checkbox;
   }
 
   input:focus, select:focus { border-color: var(--volt); }
@@ -363,6 +376,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-bottom: 10px;
+    align-items: end;
   }
   .grid-form > * { min-width: 0; }
 
@@ -707,14 +721,14 @@
       <div class="bento-hero">
         <div class="card-head">
           <span class="card-label">Today's Fuel</span>
-          <span class="tag volt num" id="heroProtocolTag">Biryani · 1,607 kcal</span>
+          <span class="tag volt num" id="heroProtocolTag">Clean · 1,683 kcal</span>
         </div>
 
         <div class="hero-macro-row">
           <div class="ring-box" id="heroCalRing"></div>
           <div>
             <div class="macro-bar-item">
-              <div class="macro-bar-top"><span>Protein</span><span class="num" id="hbPro">0 / 133g</span></div>
+              <div class="macro-bar-top"><span>Protein</span><span class="num" id="hbPro">0 / 120g</span></div>
               <div class="bar-track"><div class="bar-fill" id="hbProBar" style="width:0%; background:var(--cyan);"></div></div>
             </div>
             <div class="macro-bar-item">
@@ -920,8 +934,8 @@
       <div id="dsub-meals" class="dsub-panel">
         <div class="bento-hero">
           <div class="segmented" style="margin-bottom:12px;">
-            <button id="modeClean" onclick="setDietMode('clean')">Clean (1,635)</button>
-            <button id="modeBiryani" onclick="setDietMode('biryani')">Biryani (1,607)</button>
+            <button id="modeClean" onclick="setDietMode('clean')">Clean (1,683)</button>
+            <button id="modeBiryani" onclick="setDietMode('biryani')">Biryani (1,498)</button>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
             <button class="btn btn-dark btn-sm" id="btnHeavyPR">+ Pea Protein</button>
@@ -932,7 +946,7 @@
             <div class="ring-box" id="dietCalRing"></div>
             <div>
               <div class="macro-bar-item">
-                <div class="macro-bar-top"><span>Protein</span><span class="num" id="dbPro">0/133g</span></div>
+                <div class="macro-bar-top"><span>Protein</span><span class="num" id="dbPro">0/120g</span></div>
                 <div class="bar-track"><div class="bar-fill" id="dbProBar" style="width:0%; background:var(--cyan);"></div></div>
               </div>
               <div class="macro-bar-item">
@@ -1259,15 +1273,17 @@ const ALL_LIFTS = [
 
 const MEALS_CONFIG = {
   biryani: [
-    { id: 'b1', time: '5:15 AM', name: 'Pre-Gym Oats Shake + Coffee', desc: '40g Yogabar High Protein Oats + 100g Banana + 100g Guava + 1/2 Scoop Whey + 150ml Milk', kcal: 460, p: 31.1, c: 62, f: 8 },
-    { id: 'b2', time: '1:30 PM', name: '1-Pot Chicken Biryani + Curd', desc: '200g Raw Chicken Breast + 180g Cooked Rice + 25g Soya + 10g Kajus + 25g Corn + 25g Peas + 150g Curd + 1 tsp oil', kcal: 857, p: 76.9, c: 88, f: 18 },
-    { id: 'b3', time: '8:30 PM', name: 'Whole Eggs Dinner', desc: '4 Whole Eggs (zero yolks wasted) + veggies', kcal: 290, p: 25.0, c: 2, f: 20 }
+    { id: 'b1', time: '5:15 AM', name: 'Pre-Gym Banana + Coffee', desc: '100g–110g Banana + Black Coffee (3 tsp)', kcal: 94, p: 1.2, c: 24, f: 0.3 },
+    { id: 'b2', time: '7:30 AM', name: 'Post-Gym Oats + Whey', desc: '50g Yogabar High Protein Oats + Water + 1/2 Scoop Whey + 7g Honey', kcal: 263, p: 22.6, c: 34, f: 3.3 },
+    { id: 'b3', time: '1:30 PM', name: '1-Pot Chicken Biryani + Curd', desc: '175g Raw Chicken Breast + 200g Cooked Rice + 25g Soya + 10g Kajus + 25g Corn + 25g Peas + 150g Curd + 1 tsp oil', kcal: 851, p: 70.7, c: 94, f: 18 },
+    { id: 'b4', time: '8:30 PM', name: 'Whole Eggs Dinner', desc: '4 Whole Eggs (zero yolks wasted) + veggies', kcal: 290, p: 25.0, c: 2, f: 20 }
   ],
   clean: [
-    { id: 'c1', time: '5:15 AM', name: 'Pre-Gym Oats Shake + Coffee', desc: '40g Yogabar High Protein Oats + 100g Banana + 100g Guava + 1/2 Scoop Whey + 150ml Milk', kcal: 460, p: 31.1, c: 62, f: 8 },
-    { id: 'c2', time: '1:30 PM', name: 'Air-Fried Chicken + Rice + Curd', desc: '200g Raw Chicken Breast (0 oil) + 180g Cooked Rice + 150g Curd', kcal: 564, p: 55.2, c: 58, f: 8 },
-    { id: 'c3', time: '5:30 PM', name: '4-Way Chaat Snack', desc: '20g Raw Chana + 20g Raw Rajma + 20g Raw Peas + 20g Raw Peanuts + lemon', kcal: 321, p: 18.8, c: 34, f: 12 },
-    { id: 'c4', time: '8:30 PM', name: 'Whole Eggs Dinner', desc: '4 Whole Eggs (boiled / dry non-stick)', kcal: 290, p: 25.0, c: 2, f: 20 }
+    { id: 'c1', time: '5:15 AM', name: 'Pre-Gym Banana + Coffee', desc: '100g–110g Banana + Black Coffee (3 tsp)', kcal: 94, p: 1.2, c: 24, f: 0.3 },
+    { id: 'c2', time: '7:30 AM', name: 'Post-Gym Oats + Whey', desc: '50g Yogabar High Protein Oats + Water + 1/2 Scoop Whey + 7g Honey', kcal: 263, p: 22.6, c: 34, f: 3.3 },
+    { id: 'c3', time: '1:30 PM', name: 'Air-Fried Chicken + Rice + Curd', desc: '150g Raw Chicken Breast (0 oil) + 200g Cooked Rice + 150g Curd + 1 Spoon Tomato Chutney', kcal: 567, p: 44.5, c: 66, f: 10 },
+    { id: 'c4', time: '5:30 PM', name: 'Guava + 4-Way Chaat Snack', desc: '100g Guava + 25g Raw Chana + 25g Raw Rajma + 25g Raw Peas + 25g Raw Peanuts + lemon', kcal: 469, p: 26.0, c: 56, f: 15 },
+    { id: 'c5', time: '8:30 PM', name: 'Whole Eggs Dinner', desc: '4 Whole Eggs (boiled / dry non-stick)', kcal: 290, p: 25.0, c: 2, f: 20 }
   ]
 };
 

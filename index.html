@@ -4,33 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Winter Arc">
-<meta name="theme-color" content="#0E0F12">
+<meta name="theme-color" content="#F4F8FD">
 <title>Winter Arc</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
 <style>
   :root {
-    --bg: #0E0F12;
-    --surface: #17191E;
-    --surface-2: #20232B;
-    --surface-3: #2A2E39;
-    --border: rgba(255, 255, 255, 0.08);
-    --text: #FFFFFF;
-    --text-2: #9BA3B5;
-    --text-3: #646D80;
+    --bg: #F4F8FD;
+    --surface: #FFFFFF;
+    --surface-2: #EBF3FC;
+    --surface-3: #DCEAF9;
+    --border: rgba(15, 55, 110, 0.10);
+    --text: #0B172A;
+    --text-2: #475D7C;
+    --text-3: #7B8FA8;
 
-    --volt: #FF6B2C;
-    --volt-dim: rgba(255, 107, 44, 0.16);
-    --cyan: #00E0FF;
-    --cyan-dim: rgba(0, 224, 255, 0.14);
-    --mint: #1CE58C;
-    --mint-dim: rgba(28, 229, 140, 0.15);
-    --amber: #FF9F1C;
-    --amber-dim: rgba(255, 159, 28, 0.16);
-    --coral: #FF4769;
-    --coral-dim: rgba(255, 71, 105, 0.16);
+    --volt: #0284C7;
+    --volt-dim: rgba(2, 132, 199, 0.12);
+    --cyan: #0EA5E9;
+    --cyan-dim: rgba(14, 165, 233, 0.13);
+    --mint: #059669;
+    --mint-dim: rgba(5, 150, 105, 0.12);
+    --amber: #D97706;
+    --amber-dim: rgba(217, 119, 6, 0.12);
+    --coral: #E11D48;
+    --coral-dim: rgba(225, 29, 72, 0.11);
 
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
     --nav-h: 70px;
@@ -41,7 +41,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    background: #0A0B0D;
+    background: #E8F1FB;
     color: var(--text);
     font-family: var(--font);
     font-size: 15px;
@@ -57,12 +57,12 @@
     min-height: 100dvh;
     margin: 0 auto;
     background:
-      radial-gradient(circle at 85% 0%, rgba(255, 107, 44, 0.09) 0%, transparent 40%),
-      radial-gradient(circle at 0% 25%, rgba(255, 159, 28, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(14, 165, 233, 0.13) 0%, transparent 44%),
+      radial-gradient(circle at 0% 25%, rgba(56, 189, 248, 0.09) 0%, transparent 42%),
       var(--bg);
     position: relative;
     padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 16px) + 24px);
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 60px rgba(15, 45, 90, 0.12);
   }
 
   /* Sticky Top Header */
@@ -74,9 +74,9 @@
     align-items: center;
     justify-content: space-between;
     padding: calc(env(safe-area-inset-top, 12px) + 12px) 18px 12px;
-    background: rgba(14, 15, 18, 0.85);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+    background: rgba(244, 248, 253, 0.80);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    backdrop-filter: blur(22px) saturate(1.4);
     border-bottom: 1px solid var(--border);
   }
 
@@ -151,7 +151,7 @@
     border-color: var(--volt);
   }
   .week-pill.today .wk-day,
-  .week-pill.today .wk-num { color: #0E0F12; }
+  .week-pill.today .wk-num { color: #FFFFFF; }
 
   /* Bento Cards */
   .bento {
@@ -160,14 +160,16 @@
     border-radius: 22px;
     padding: 16px;
     margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(15, 45, 90, 0.04);
   }
 
   .bento-hero {
-    background: linear-gradient(155deg, #1D2027 0%, #15171C 100%);
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: linear-gradient(155deg, #FFFFFF 0%, #EAF3FC 100%);
+    border: 1px solid rgba(2, 132, 199, 0.16);
     border-radius: 24px;
     padding: 18px;
     margin-bottom: 12px;
+    box-shadow: 0 4px 18px rgba(15, 45, 90, 0.06);
   }
 
   .bento-2col {
@@ -288,9 +290,9 @@
   }
 
   .btn:active { transform: scale(0.97); }
-  .btn-volt { background: var(--volt); color: #0E0F12; }
+  .btn-volt { background: var(--volt); color: #FFFFFF; }
   .btn-dark { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-  .btn-mint { background: var(--mint); color: #041A0F; }
+  .btn-mint { background: var(--mint); color: #FFFFFF; }
   .btn-coral { background: var(--coral-dim); color: var(--coral); min-height: 34px; padding: 0 12px; font-size: 12px; }
   .btn-sm { min-height: 34px; padding: 0 12px; font-size: 12px; }
 
@@ -320,7 +322,7 @@
 
   .segmented button.active {
     background: var(--volt);
-    color: #0E0F12;
+    color: #FFFFFF;
     font-weight: 800;
   }
 
@@ -331,7 +333,7 @@
     box-sizing: border-box;
     background: var(--bg);
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(15, 55, 110, 0.14);
     border-radius: 14px;
     padding: 10px 12px;
     font-family: var(--font);
@@ -425,7 +427,7 @@
   .habit-pill.active-mint .hp-dot {
     background: var(--mint);
     border-color: var(--mint);
-    color: #0E0F12;
+    color: #FFFFFF;
   }
   .habit-pill.active-cyan {
     background: var(--cyan-dim);
@@ -435,7 +437,7 @@
   .habit-pill.active-cyan .hp-dot {
     background: var(--cyan);
     border-color: var(--cyan);
-    color: #0E0F12;
+    color: #FFFFFF;
   }
 
   /* Calendar */
@@ -446,7 +448,7 @@
   .cal-cell {
     aspect-ratio: 1;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(15, 55, 110, 0.07);
     background: var(--surface-2);
     color: var(--text);
     font-size: 13px;
@@ -497,7 +499,7 @@
   .row-item.checked .chk-circle {
     background: var(--volt);
     border-color: var(--volt);
-    color: #0E0F12;
+    color: #FFFFFF;
   }
 
   .row-item.checked .chk-text {
@@ -546,17 +548,17 @@
     width: calc(100% - 28px);
     max-width: 452px;
     height: var(--nav-h);
-    background: rgba(23, 25, 30, 0.90);
+    background: rgba(255, 255, 255, 0.85);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(15, 55, 110, 0.12);
     border-radius: 36px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 6px;
     gap: 4px;
     z-index: 50;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 18px 40px rgba(15, 45, 90, 0.14);
   }
 
   .nav-btn {
@@ -576,13 +578,13 @@
   }
 
   .nav-btn svg { width: 20px; height: 20px; stroke-width: 2.2; }
-  .nav-btn.active { background: var(--volt); color: #0E0F12; font-weight: 800; }
+  .nav-btn.active { background: var(--volt); color: #FFFFFF; font-weight: 800; }
 
   /* Bottom Sheet Modal */
   .sheet-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(15, 35, 65, 0.35);
     z-index: 60;
     display: none;
     align-items: flex-end;
@@ -598,7 +600,7 @@
     background: var(--surface);
     border-top-left-radius: 26px;
     border-top-right-radius: 26px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(15, 55, 110, 0.14);
     padding: 16px 18px calc(env(safe-area-inset-bottom, 16px) + 20px);
   }
 
@@ -618,7 +620,7 @@
 
   /* Duolingo-style Top Streak Pills */
   .duo-streak {
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(15, 55, 110, 0.10);
     background: var(--surface-2);
     color: var(--text-3);
     height: 36px;
@@ -656,7 +658,7 @@
     min-height: 44px;
     background: var(--bg);
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(15, 55, 110, 0.14);
     border-radius: 14px;
     padding: 10px 12px;
     font-family: var(--font);

@@ -1627,7 +1627,7 @@ function renderGym() {
       saveState(); renderGym();
     });
     row.querySelector('button').addEventListener('click', () => {
-      ui.lift = ex.lift;
+      selectLift(ex.lift);
       switchGymSub('log');
     });
     cl.appendChild(row);
@@ -1645,8 +1645,8 @@ function renderGym() {
     r.className = 'set-row';
     r.innerHTML = `
       <span class="num" style="font-size:12px; font-weight:800; color:var(--volt);">S${idx + 1}</span>
-      <input type="number" step="0.5" value="${s.weight}" data-f="weight">
-      <input type="number" step="1" value="${s.reps}" data-f="reps">
+      <input type="number" step="0.5" min="0" placeholder="kg" value="${s.weight || ''}" data-f="weight">
+      <input type="number" step="1" min="0" placeholder="reps" value="${s.reps || ''}" data-f="reps">
       <button class="btn btn-coral" type="button">✕</button>
     `;
     r.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { ui.sets[idx][inp.dataset.f] = parseFloat(inp.value) || 0; }));
@@ -1663,14 +1663,15 @@ function renderGym() {
   dayLogs.forEach(item => {
     const row = document.createElement('div');
     row.className = 'row-item';
+    const maxW = item.sets.length ? Math.max(...item.sets.map(x => x.weight)) : 0;
     row.innerHTML = `
       <div style="flex:1; cursor:pointer;">
-        <div style="font-weight:700;">${item.lift} <span class="tag cyan num">Max ${Math.max(...item.sets.map(x => x.weight))}kg</span></div>
+        <div style="font-weight:700;">${item.lift} <span class="tag cyan num">Max ${maxW}kg</span></div>
         <div class="num" style="font-size:12px; color:var(--text-2); margin-top:2px;">${item.sets.map(x => `${x.weight}kg×${x.reps}`).join(' · ')}</div>
       </div>
       <button class="btn btn-coral" type="button">Del</button>
     `;
-    row.firstElementChild.addEventListener('click', () => { ui.lift = item.lift; renderGym(); });
+    row.firstElementChild.addEventListener('click', () => { selectLift(item.lift, item.sets); renderGym(); });
     row.querySelector('button').addEventListener('click', () => {
       state.workoutSessions = state.workoutSessions.filter(s => s.id !== item.id);
       saveState(); renderGym();
@@ -1710,27 +1711,66 @@ function renderGym() {
   document.getElementById('gymCalSelLbl').textContent = `Selected: ${ui.gymDate}`;
 }
 
+function selectLift(lift, overrideSets) {
+  ui.lift = lift;
+  document.getElementById('customLiftBox').style.display = 'none';
+  document.getElementById('logLift').value = lift;
+  document.getElementById('logLiftLabel').textContent = lift;
+  if (overrideSets && overrideSets.length) {
+    ui.sets = overrideSets.map(s => ({ weight: parseFloat(s.weight) || 0, reps: parseInt(s.reps, 10) || 0 }));
+    return;
+  }
+  const h = state.workoutSessions.filter(s => s.lift === lift).sort((a, b) => a.date.localeCompare(b.date));
+  if (h.length) {
+    ui.sets = h[h.length - 1].sets.map(s => ({ weight: parseFloat(s.weight) || 0, reps: parseInt(s.reps, 10) || 0 }));
+  } else {
+    ui.sets = [{ weight: 0, reps: 0 }, { weight: 0, reps: 0 }, { weight: 0, reps: 0 }];
+  }
+}
+
 document.getElementById('logLift').addEventListener('change', e => {
-  if (e.target.value === '__custom__') document.getElementById('customLiftBox').style.display = 'block';
-  else {
-    document.getElementById('customLiftBox').style.display = 'none';
-    ui.lift = e.target.value;
-    const h = state.workoutSessions.filter(s => s.lift === ui.lift).sort((a, b) => a.date.localeCompare(b.date));
-    if (h.length) ui.sets = h[h.length - 1].sets.map(s => ({ ...s }));
+  if (e.target.value === '__custom__') {
+    document.getElementById('customLiftBox').style.display = 'block';
+    ui.sets = [{ weight: 0, reps: 0 }, { weight: 0, reps: 0 }, { weight: 0, reps: 0 }];
+    renderGym();
+  } else {
+    selectLift(e.target.value);
     renderGym();
   }
 });
-document.getElementById('logDate').addEventListener('change', e => { if (e.target.value) { ui.gymDate = e.target.value; renderGym(); } });
+document.getElementById('logDate').addEventListener('change', e => {
+  if (e.target.value) {
+    ui.gymDate = e.target.value;
+    const wk = getWeekdayKey(ui.gymDate);
+    document.getElementById('splitDayOverride').value = wk;
+    document.getElementById('splitDayLabel').textContent = SPLIT_LABELS[wk];
+    renderGym();
+  }
+});
 document.getElementById('splitDayOverride').addEventListener('change', renderGym);
-document.getElementById('btnAddSet').addEventListener('click', () => { const l = ui.sets[ui.sets.length - 1] || { weight: 20, reps: 10 }; ui.sets.push({ ...l }); renderGym(); });
+document.getElementById('btnAddSet').addEventListener('click', () => { const l = ui.sets[ui.sets.length - 1] || { weight: 0, reps: 0 }; ui.sets.push({ weight: l.weight, reps: l.reps }); renderGym(); });
 document.getElementById('btnSaveLift').addEventListener('click', () => {
   const date = document.getElementById('logDate').value || todayISO();
   let lift = document.getElementById('logLift').value;
-  if (lift === '__custom__') { lift = document.getElementById('logCustomLift').value.trim(); if (!lift) return alert('Enter exercise name.'); }
-  const clean = ui.sets.filter(s => s.weight > 0 || s.reps > 0);
+  if (lift === '__custom__') {
+    lift = document.getElementById('logCustomLift').value.trim();
+    if (!lift) return alert('Enter exercise name.');
+  }
+  const clean = ui.sets
+    .map(s => ({ weight: parseFloat(s.weight) || 0, reps: parseInt(s.reps, 10) || 0 }))
+    .filter(s => s.weight > 0 || s.reps > 0);
   if (!clean.length) return alert('Enter a set.');
-  state.workoutSessions.push({ id: 's_' + Date.now(), date, lift, sets: clean, note: document.getElementById('logNote').value.trim() });
-  ui.gymDate = date; ui.lift = lift; document.getElementById('logNote').value = '';
+  state.workoutSessions.push({
+    id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    date,
+    lift,
+    sets: clean,
+    note: document.getElementById('logNote').value.trim()
+  });
+  ui.gymDate = date;
+  document.getElementById('logCustomLift').value = '';
+  document.getElementById('logNote').value = '';
+  selectLift(lift, clean);
   saveState(); renderGym();
 });
 document.getElementById('gymCalPrev').addEventListener('click', () => { ui.gymMonth = shiftM(ui.gymMonth, -1); renderGym(); });
@@ -2198,32 +2238,36 @@ document.getElementById('btnPickLift').addEventListener('click', () => {
   const allL = Array.from(new Set([...ALL_LIFTS, ...state.workoutSessions.map(s => s.lift)]));
   const items = allL.map(l => ({ value: l, label: l })).concat([{ value: '__custom__', label: '+ Custom Exercise...' }]);
   openPickerSheet('Select Exercise', items, ui.lift, true, val => {
-    document.getElementById('logLift').value = val;
     if (val === '__custom__') {
+      document.getElementById('logLift').value = val;
       document.getElementById('customLiftBox').style.display = 'block';
       document.getElementById('logLiftLabel').textContent = 'Custom Exercise';
+      ui.sets = [{ weight: 0, reps: 0 }, { weight: 0, reps: 0 }, { weight: 0, reps: 0 }];
+      renderGym();
     } else {
-      document.getElementById('customLiftBox').style.display = 'none';
-      ui.lift = val;
-      document.getElementById('logLiftLabel').textContent = val;
-      const h = state.workoutSessions.filter(s => s.lift === ui.lift).sort((a, b) => a.date.localeCompare(b.date));
-      if (h.length) ui.sets = h[h.length - 1].sets.map(s => ({ ...s }));
+      selectLift(val);
       renderGym();
     }
   });
 });
 
 const CAN_SYNC_API = typeof location !== 'undefined' && location.protocol.startsWith('http');
+const DIRTY_KEY = STORAGE_KEY + '_dirty';
 let _syncTimer = null;
+let _localTouched = false;
 
 async function pushToBackend() {
   if (!CAN_SYNC_API) return;
   try {
-    await fetch('/api/state', {
+    const res = await fetch('/api/state', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
       body: JSON.stringify({ data: state })
     });
+    if (res.ok) {
+      try { localStorage.removeItem(DIRTY_KEY); } catch (e) {}
+    }
   } catch (e) {
     console.warn('Backend sync failed (cached locally):', e);
   }
@@ -2241,7 +2285,18 @@ async function syncFromBackend() {
     const res = await fetch('/api/state', { cache: 'no-store' });
     if (!res.ok) return;
     const payload = await res.json();
+    const hasDirty = (() => { try { return localStorage.getItem(DIRTY_KEY) === '1'; } catch (e) { return false; } })();
+    if (_localTouched || hasDirty) {
+      await pushToBackend();
+      return;
+    }
     if (payload && payload.data) {
+      const remoteTs = Number(payload.data._updatedAt) || (payload.updatedAt ? new Date(payload.updatedAt).getTime() : 0);
+      const localTs = Number(state._updatedAt) || 0;
+      if (localTs > remoteTs) {
+        await pushToBackend();
+        return;
+      }
       state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), payload.data);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       updateTopStreaks();
@@ -2256,7 +2311,14 @@ async function syncFromBackend() {
 
 // Hook updateTopStreaks & backend sync into saveState
 const _origSave = saveState;
-saveState = function() { _origSave(); updateTopStreaks(); scheduleBackendSync(); };
+saveState = function() {
+  _localTouched = true;
+  state._updatedAt = Date.now();
+  try { localStorage.setItem(DIRTY_KEY, '1'); } catch (e) {}
+  _origSave();
+  updateTopStreaks();
+  scheduleBackendSync();
+};
 
 const initDay = getWeekdayKey(todayISO());
 document.getElementById('splitDayOverride').value = initDay;
